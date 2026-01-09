@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Functions</title>
+    <button onclick="" class="js-button">click</button>adding event listener
+</head>
+<body>
+    <script>
+    const buttonElement = 
+    document.querySelector('.js-button')
+    //add event listener has 2 types of paramenter 1: event; what type of interaction with the element 2:function we want to run
+    buttonElement.addEventListener('click', ()=>{
+        console.log('click')//  advantages of addeventlistener over using atribute 1: it allows us add multiple event listeners for an event
+    })
+    /*
+    document.querySelecto
+        function greeting(){
+            console.log('hello');
+        }
+        greeting();
+        //functions are values
+        const num = 2;
+        const function1 = function greeting(){
+            console.log('hello2');
+        };
+
+        console.log(function1);
+        console.log(typeof function1);
+        function1();
+
+        /*cleanup in javascript: if in javascript we can access the value of a function without using the name of the then we can go with that process so the function name  greeting  will be removed and now this is called an anonymous function;Hoisting enables us to call a function even before we create the function
+        now since functions are values and we already saw how we can save a function in a variable what e;lse can we do with a value: we can save a value inside an object 
+
+        */
+        /*const object1 ={
+            num:2,
+            fun: function(){
+                console.log('hello3')
+            }
+        };
+        object1.fun()//remember this is a method where the function is stored inside the object . Now since we can access the value inside the function without the function name that means we do not need the function name so we remove it so it becomes an anonymous function
+        //3.we can also pass avalue into a function
+        function display(param){
+            console.log(param)
+
+        }
+        display(2)
+        //4. since a funvtion is a value we can also pass a function into a function, the funv=ction that we are passing in is called a callback function
+
+        function run(param1){
+            param1(); 
+        }
+        run(function(){
+            console.log('hello4');
+        })
+        /*pratical example using function as a value we will learn abour a feature in js called setTimeout() whicj allows us to run a function in the future
+        it is also a built in js function and it takes 2 parameters the first  one is  function that we want to run in the future and the second one is how long to wait before running the function a number
+        in milliseconds and 1000ms =1s,
+        */
+       /* setTimeout(function(){
+            console.log('timeout');
+
+        },3000
+    )
+    /* the next is important concept is called Asynchronous 9:43 code: means the computer would not wait for the timeout code to 
+    finish before going to the next llne but Synchronous code on the other hand will wait for a line to finish before going to the next line the set time out function is basically the only function that is asynchronous 
+    another similar function is the set interval function but unlike the set timeout every 3s it runs the function*/
+    //console.log('next line');
+
+    /*setInterval(function(){
+        console.log('interval')
+    },3000)*/
+    //for each method: what for each does is that it loops through the array and for each of the values it saves in the param and run the function this is the easeiest way for looping through an array and also for each has a feature where the param has an index for each value
+        // if(value ==='wash dishes'){
+        //     return
+        // }
+        //does the same as continue but ther is no easy way to use break in a foreach method so we go with the regulaar loop
+     
+    /*[
+        'make dinner',
+       'wash dishes',
+        'watch youtube'
+    ].forEach((value,index)=>{
+        if(value === "wash dishes"){
+            return;
+        }
+        console.log(value)
+        console.log(index)
+    }) 
+
+    //shorter way to write functions
+    const arrowFunction = () =>{
+        console.log('hello')
+
+    }
+    arrowFunction()
+
+    //differences: when an arrow function has one param we can remove the bracket around them to make it simpler and shorter
+    const oneParam = (param) => {
+        console.log(param + 1)
+    }
+    oneParam(2);
+    //when an arrow function as only one line we can just put the function in one line as the arrow and then the curly bracket is optional and return statement is also optional 
+     const oneLine = ()=>  2+3;
+    console.log(oneLine());
+    //another way to use arrow functions inside an object 
+    const object2 = {
+        method: () => {
+
+        }
+       /* method(){
+
+        } usually recommended
+    }*/
+    </script>
+</body>
+</html>
